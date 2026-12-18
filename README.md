@@ -29,7 +29,7 @@ Di Windows PowerShell, buat lingkungan virtual dengan `py -3.12 -m venv .venv` d
 
 Untuk menjalankan salinan ini di dalam folder proyek yang sudah punya lingkungan virtual, gunakan `../.venv/bin/python people_insights_app.py` dari folder paket.
 
-Buka [People Insights lokal](http://127.0.0.1:5002/). Isi profil di halaman Prediksi Risiko Resign, lalu gunakan tombol **Lanjut ke Cost Benefit Simulator** di tab yang sama. Untuk mencoba Jalur Karier, pilih pekerjaan asal di halaman rekomendasi.
+Buka (https://kelompok-3-hr-detection.vercel.app). Isi profil di halaman Prediksi Risiko Resign, lalu gunakan tombol **Lanjut ke Cost Benefit Simulator** di tab yang sama. Untuk mencoba Jalur Karier, pilih pekerjaan asal di halaman rekomendasi.
 
 ## Persiapan Vercel
 
