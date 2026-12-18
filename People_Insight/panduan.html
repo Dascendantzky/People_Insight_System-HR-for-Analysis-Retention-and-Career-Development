@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panduan Penggunaan · People Insights</title>
+<link rel="stylesheet" href="/static/theme.css">
+<script src="/static/motion.js"></script>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--pi-bg); color: var(--pi-ink); font: 16px/1.65 var(--pi-font); }
+.wrap { width: min(960px, calc(100% - 36px)); margin-inline: auto; }
+header { background: var(--pi-surface); border-bottom: 1px solid var(--pi-line); }
+header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; min-height: 70px; padding-block: 12px; }
+a { color: var(--pi-primary); text-underline-offset: 4px; }
+.intro { margin-block: 30px 24px; padding: clamp(22px, 5vw, 44px); background: var(--pi-strong); color: var(--pi-surface); border-radius: 10px; }
+h1, h2 { margin: 0; font-family: var(--pi-heading); font-weight: 400; line-height: 1.15; }
+h1 { font-size: clamp(2rem, 5vw, 3.25rem); }
+h2 { font-size: clamp(1.4rem, 3vw, 1.85rem); }
+.intro p { max-width: 64ch; margin: 12px 0 0; color: var(--pi-on-dark); }
+.contents { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 22px; font-size: .94rem; }
+article { margin-bottom: 16px; padding: clamp(19px, 4vw, 30px); background: var(--pi-surface); border: 1px solid var(--pi-line); border-left: 3px solid var(--pi-primary); border-radius: 7px; }
+article ol { padding-left: 1.45em; }
+article li + li { margin-top: 7px; }
+.note { margin: 16px 0; padding: 12px 14px; background: var(--pi-soft); border-radius: 6px; color: var(--pi-muted); font-size: .93rem; }
+.action { display: inline-block; font-weight: 650; }
+main { padding-bottom: 32px; }
+
+@media (max-width: 600px) {
+  .contents { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px; }
+  .contents a, .action, header .wrap > a:last-child { display:inline-flex;align-items:center;min-height:44px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="pi-identity" href="/"><span class="pi-monogram" aria-hidden="true">PI</span><span><span class="pi-name">People Insights</span><span class="pi-team">Human Resources</span></span></a>
+    <a href="/">Kembali ke beranda</a>
+  </div>
+</header>
+<main class="wrap">
+  <section class="intro" aria-labelledby="judul" data-motion-heading>
+    <h1 id="judul">Panduan penggunaan HR</h1>
+    <p>Mulai dari Prediksi Risiko Resign jika ingin menghitung biaya retensi. Untuk menjelajahi perpindahan pekerjaan, Anda bisa langsung membuka Jalur Karier.</p>
+  </section>
+  <nav class="contents" aria-label="Bagian panduan">
+    <a href="#prediksi">Prediksi Risiko Resign</a>
+    <a href="#simulator">Simulator Biaya</a>
+    <a href="#karier">Jalur Karier</a>
+  </nav>
+  <article id="prediksi" aria-labelledby="judul-prediksi">
+    <h2 id="judul-prediksi">1. Prediksi Risiko Resign</h2>
+    <ol>
+      <li>Isi nama atau ID karyawan dan lengkapi profil. Sektor, departemen, dan jabatan bersifat opsional. Jika diisi, pilih secara berurutan.</li>
+      <li>Klik <strong>Hitung skor risiko</strong> untuk melihat skor model dan lima faktor utama SHAP. Label <strong>naik</strong> atau <strong>turun</strong> menunjukkan arah kontribusi faktor terhadap skor.</li>
+      <li>Klik <strong>Lanjut ke Cost Benefit Simulator</strong> untuk memakai hasil prediksi di halaman berikutnya.</li>
+    </ol>
+    <p class="note">Skor model berasal dari pola riwayat attrition. Nilai SHAP menjelaskan kontribusi pada model dan tidak membuktikan hubungan sebab-akibat.</p>
+    <a class="action" href="/prediksi-risiko">Buka Prediksi Risiko Resign</a>
+  </article>
+  <article id="simulator" aria-labelledby="judul-simulator">
+    <h2 id="judul-simulator">2. Cost Benefit Simulator</h2>
+    <ol>
+      <li>Buka simulator dari tab yang sama setelah membuat prediksi. Nama atau ID dan skor model akan muncul otomatis.</li>
+      <li>Pilih pendidikan, rentang gaji bulanan, jenis intervensi, dan asumsi efektivitasnya.</li>
+      <li>Klik <strong>Hitung simulasi</strong>. Bandingkan manfaat bersih dan titik impas pada skenario konservatif, dasar, dan tinggi.</li>
+    </ol>
+    <p class="note">Manfaat bersih positif berarti estimasi penghematan melebihi biaya intervensi pada skenario tersebut. Titik impas menunjukkan penurunan risiko minimum agar biaya intervensi tertutup.</p>
+    <a class="action" href="/simulator-biaya">Buka Simulator Biaya</a>
+  </article>
+  <article id="karier" aria-labelledby="judul-karier">
+    <h2 id="judul-karier">3. Rekomendasi Jalur Karier</h2>
+    <ol>
+      <li>Cari pekerjaan saat ini menggunakan nama atau kode ESCO, lalu pilih dari hasil pencarian. Anda juga bisa mengeklik salah satu contoh.</li>
+      <li>Pilih fokus rekomendasi <strong>Mirip skill</strong>, <strong>Seimbang</strong>, atau <strong>Paling sering terjadi</strong> untuk memperbarui urutan hasil.</li>
+      <li>Buka <strong>Skill gap</strong> untuk melihat keterampilan yang perlu dikembangkan. Pilih <strong>Lanjut dari sini</strong> untuk menjadikan pekerjaan tujuan sebagai titik awal baru.</li>
+    </ol>
+    <a class="action" href="/jalur-karier">Buka Jalur Karier</a>
+  </article>
+</main>
+</body>
+</html>

@@ -1,0 +1,6 @@
+Flask==3.0.0
+pandas==2.2.3
+catboost==1.2.10
+joblib==1.5.2
+numpy==1.26.4
+gunicorn==21.2.0

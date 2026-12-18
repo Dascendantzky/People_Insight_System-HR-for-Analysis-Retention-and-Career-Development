@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>People Insights · Beranda</title>
+<link rel="stylesheet" href="/static/theme.css">
+<script src="/static/motion.js"></script>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--pi-bg); color: var(--pi-ink); font: 16px/1.6 var(--pi-font); }
+.wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+.site-header { background: var(--pi-surface); border-bottom: 1px solid var(--pi-line); }
+.site-header .wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px 24px; min-height: 70px; padding-block: 12px; }
+a { color: var(--pi-primary); text-underline-offset: 4px; }
+nav { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: .9rem; }
+nav a { text-decoration: none; font-weight: 600; }
+nav a:hover { text-decoration: underline; }
+.intro { position: relative; isolation: isolate; display: grid; align-items: end; min-height: clamp(440px, 58vw, 620px); margin-top: 22px; border-radius: 12px 12px 0 0; background: var(--pi-strong); color: #fffaf3; overflow: hidden; }
+.intro::before { content: ""; position: absolute; z-index: 0; inset: 0; pointer-events: none; background: linear-gradient(90deg, #121e2bf0, #121e2bbf 36%, #121e2b24 80%), linear-gradient(0deg, #121e2ba0, transparent 52%); }
+.intro-copy { position: relative; z-index: 1; width: min(100%, 650px); padding: clamp(26px, 5vw, 62px); }
+.kicker { width: fit-content; margin: 0 0 16px; padding-bottom: 8px; border-bottom: 1px solid #f0e6d879; color: var(--pi-on-dark); font-size: .9rem; }
+h1, h2 { margin: 0; font-family: var(--pi-heading); font-weight: 400; }
+h1 { max-width: 15ch; font: 740 clamp(2.45rem, 5.5vw, 4.75rem)/1.03 var(--pi-font); letter-spacing: -.043em; }
+.hero-line { display: block; }
+.intro-copy > p:not(.kicker) { max-width: 42ch; margin: 18px 0 0; color: #edf2f1; }
+.intro-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; margin-top: 24px; font-size: .9rem; }
+.intro-actions a { color: #fffaf3; }
+.intro-actions .start { padding: 10px 14px; color: var(--pi-strong); background: var(--pi-on-dark); border-radius: 4px; font-weight: 700; text-decoration: none; }
+.intro-actions .start:hover { background: white; }
+.intro-actions a:focus-visible { outline-color: white; }
+.hero-visual { position: absolute; z-index: -1; inset: 0; margin: 0; overflow: hidden; background: #3d3b38; }
+.hero-visual img { width: 100%; height: 100%; object-fit: cover; object-position: 58% 54%; }
+.hero-motion { display: none; }
+.features { position: relative; z-index: 2; width: calc(100% - 72px); margin: -36px auto 32px; padding: 18px 24px; border: 1px solid var(--pi-line); border-radius: 8px; background: var(--pi-surface); box-shadow: 0 12px 30px #11263017; }
+.features h2 { margin: 0 0 8px; font-size: 1.5rem; }
+.tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0; margin: 0; list-style: none; }
+.tools li { display: flex; flex-direction: column; gap: 16px; padding: 14px 18px; border-left: 1px solid var(--pi-line); }
+.tools li:first-child { border-left: 0; padding-left: 0; }
+.workflow { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: center; padding: clamp(22px, 4vw, 38px); margin-bottom: 26px; background: var(--pi-strong); color: var(--pi-surface); border-radius: 8px; }
+.workflow h2 { font-size: clamp(1.4rem, 3vw, 2rem); }
+.workflow ol { margin: 0; padding-left: 22px; }
+.workflow a { color: var(--pi-on-dark); }
+.workflow a:focus-visible { outline-color: var(--pi-on-dark); }
+.workflow li + li { margin-top: 7px; }
+.career-entry { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 28px; padding: 23px 28px; border: 1px solid var(--pi-line); border-radius: 8px; background: var(--pi-soft); }
+.career-entry p { margin: 6px 0 0; color: var(--pi-muted); }
+.career-entry a { font-weight: 650; }
+.project-footer { padding-block: 17px 22px; border-top: 1px solid var(--pi-line); color: var(--pi-muted); font-size: .84rem; }
+.tools h3 { margin: 0; font-size: 1.05rem; line-height: 1.35; }
+.tools p { margin: 8px 0 0; color: var(--pi-muted); font-size: .93rem; }
+.tools a { margin-top: auto; font-size: .93rem; font-weight: 650; }
+.tools a:hover, nav a:hover { color: var(--pi-ink); }
+@media (max-width: 760px) {
+  .intro { min-height: 510px; margin-top: 16px; }
+  .intro::before { background: linear-gradient(0deg, #121e2bf5, #121e2bd9 38%, #121e2b12 92%); }
+  .hero-visual img { object-position: 59% 45%; }
+  h1 { font-size: clamp(1.95rem, 7vw, 3.2rem); }
+  .features { width: calc(100% - 24px); padding: 15px 18px; }
+  .tools, .workflow { grid-template-columns: 1fr; }
+  .tools li, .tools li:first-child { padding: 14px 0; border-left: 0; }
+  .tools li + li { border-top: 1px solid var(--pi-line); }
+  .wrap { width: calc(100% - 32px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .intro-copy .kicker { animation: hero-copy-in 680ms cubic-bezier(.16, 1, .3, 1) 80ms both; }
+  .hero-line { padding-bottom: .08em; margin-bottom: -.08em; animation: hero-title-in 800ms cubic-bezier(.18, .85, .25, 1) 150ms both; }
+  .hero-line + .hero-line { animation-delay: 260ms; }
+  .intro-copy > p:not(.kicker) { animation: hero-copy-in 690ms cubic-bezier(.16, 1, .3, 1) 360ms both; }
+  .intro-copy .intro-actions { animation: hero-copy-in 690ms cubic-bezier(.16, 1, .3, 1) 460ms both; }
+  .intro-copy:focus-within .intro-actions { animation: none; }
+
+  .hero-visual { animation: hero-aperture 1100ms cubic-bezier(.19, 1, .25, 1) both; }
+  .hero-visual img { transform-origin: 69% 53%; animation: hero-photo-in 1700ms cubic-bezier(.19, 1, .25, 1) both; }
+  .hero-motion { display: block; position: absolute; z-index: 0; inset: 0; pointer-events: none; overflow: hidden; }
+  .hero-motion::before {
+    content: ""; position: absolute; inset: -38% auto -38% -44%; width: 34%;
+    background: linear-gradient(90deg, transparent, #cf95672e 28%, #ffe5c994 62%, transparent 64%);
+    animation: hero-light-pass 1500ms cubic-bezier(.22, .65, .28, 1) 100ms both;
+  }
+  .hero-motion i {
+    position: absolute; inset: 10% 6% auto auto; width: clamp(70px, 17vw, 210px); height: clamp(26px, 8vw, 100px);
+    border-top: 1px solid #f4d1af96; border-right: 1px solid #f4d1af96;
+    transform-origin: top right; animation: hero-corner 1350ms cubic-bezier(.21, .76, .24, 1) 310ms both;
+  }
+  .hero-motion i + i { inset: auto 10% 14% auto; rotate: 180deg; animation-delay: 440ms; }
+
+  @keyframes hero-aperture {
+    from { clip-path: inset(0 0 0 36%); opacity: .66; }
+    to { clip-path: inset(0); opacity: 1; }
+  }
+  @keyframes hero-photo-in {
+    from { transform: scale(1.17) translateX(2%); filter: saturate(.72); }
+    to { transform: none; filter: saturate(1); }
+  }
+  @keyframes hero-title-in {
+    from { opacity: 0; clip-path: inset(0 0 100%); transform: translateY(.27em); }
+    to { opacity: 1; clip-path: inset(0); transform: none; }
+  }
+  @keyframes hero-copy-in {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes hero-light-pass {
+    0% { opacity: 0; transform: translateX(0) skewX(-22deg); }
+    24% { opacity: .7; }
+    100% { opacity: 0; transform: translateX(446%) skewX(-22deg); }
+  }
+  @keyframes hero-corner {
+    0% { opacity: 0; transform: scale(.2); }
+    58% { opacity: .9; transform: scale(1); }
+    100% { opacity: 0; transform: scale(1.05); }
+  }
+}
+
+@media (max-width: 760px) {
+  .site-header .wrap { display: block; padding-block: 12px 6px; }
+  .site-header nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 7px; gap: 0 10px; }
+  .site-header nav a { display: flex; align-items: center; min-height: 44px; }
+  .intro { min-height: clamp(420px, 77svh, 560px); }
+  .intro-copy { padding-bottom: 55px; }
+  .intro-actions a, .tools a, .career-entry a { display: inline-flex; align-items: center; min-height: 44px; }
+  .features { margin-top: -23px; }
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="pi-identity" href="/" aria-current="page"><span class="pi-monogram" aria-hidden="true">PI</span><span><span class="pi-name">People Insights</span><span class="pi-team">Human Resources</span></span></a>
+    <nav aria-label="Navigasi utama">
+      <a href="/prediksi-risiko">Prediksi Risiko Resign</a>
+      <a href="/simulator-biaya">Simulator Biaya</a>
+      <a href="/jalur-karier">Jalur Karier</a>
+      <a href="/panduan">Panduan</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="intro" aria-labelledby="judul">
+    <div class="intro-copy" data-motion-heading>
+      <p class="kicker">Ruang kerja HR</p>
+      <h1 id="judul"><span class="hero-line">Analisis retensi</span> <span class="hero-line">dan pengembangan karier</span></h1>
+      <p>Tinjau profil karyawan, bandingkan biaya intervensi, dan petakan keterampilan untuk perpindahan peran.</p>
+      <div class="intro-actions">
+        <a class="start" href="/prediksi-risiko">Mulai analisis retensi</a>
+        <a href="/panduan">Baca panduan</a>
+      </div>
+    </div>
+    <figure class="hero-visual">
+      <img src="/static/hr-networking.webp" fetchpriority="high" alt="Para profesional bertukar kartu nama dalam acara networking.">
+    </figure>
+    <div class="hero-motion" aria-hidden="true"><i></i><i></i></div>
+  </section>
+  <section class="features" aria-labelledby="fitur">
+    <h2 id="fitur">Perangkat kerja HR</h2>
+    <ul class="tools">
+      <li class="pi-hover-card">
+        <div><h3>Prediksi Risiko Resign</h3><p>Lihat skor risiko model dan lima faktor yang paling berpengaruh menurut SHAP.</p></div>
+        <a href="/prediksi-risiko">Buka prediksi risiko</a>
+      </li>
+      <li class="pi-hover-card">
+        <div><h3>Cost Benefit Simulator</h3><p>Bandingkan manfaat bersih dan titik impas dari tiga skenario biaya.</p></div>
+        <a href="/simulator-biaya">Buka simulator</a>
+      </li>
+    </ul>
+  </section>
+  <section class="workflow" aria-labelledby="alur-retensi">
+    <h2 id="alur-retensi">Alur analisis retensi</h2>
+    <ol>
+      <li><a href="/prediksi-risiko">Tinjau profil karyawan</a></li>
+      <li><a href="/simulator-biaya">Bandingkan intervensi</a></li>
+    </ol>
+  </section>
+  <section class="career-entry pi-hover-card" aria-labelledby="karier">
+    <div><h2 id="karier">Ruang eksplorasi karier</h2>
+    <p>Jelajahi pekerjaan tujuan, tren perpindahan, dan keterampilan yang perlu dikembangkan.</p></div>
+    <a href="/jalur-karier">Buka Jalur Karier <span aria-hidden="true">↗</span></a>
+  </section>
+</main>
+<footer class="wrap project-footer">People Insights · Proyek Sains Data OMAK</footer>
+</body>
+</html>
