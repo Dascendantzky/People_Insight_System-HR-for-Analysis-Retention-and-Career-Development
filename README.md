@@ -1,4 +1,4 @@
-# People Insights · Kelompok 3
+# People Insights
 
 People Insights menyatukan prediksi risiko resign, simulasi biaya retensi, dan rekomendasi jalur karier.
 
@@ -30,15 +30,6 @@ Di Windows PowerShell, buat lingkungan virtual dengan `py -3.12 -m venv .venv` d
 Untuk menjalankan salinan ini di dalam folder proyek yang sudah punya lingkungan virtual, gunakan `../.venv/bin/python people_insights_app.py` dari folder paket.
 
 Buka [People Insights lokal](http://127.0.0.1:5002/). Isi profil di halaman Prediksi Risiko Resign, lalu gunakan tombol **Lanjut ke Cost Benefit Simulator** di tab yang sama. Untuk mencoba Jalur Karier, pilih pekerjaan asal di halaman rekomendasi.
-
-## Notebook analisis
-
-- `notebooks/Train.ipynb` memuat pembersihan data atrisi, EDA, pelatihan, evaluasi, dan ekspor model.
-- `notebooks/fitur_&_eda_cost_benefit_simulator.ipynb` memuat EDA variabel biaya dan contoh perhitungan retensi.
-- `notebooks/mvp_jaccard_cosine.ipynb` memuat pengolahan JobHop v2 dan ESCO, pemeringkatan, dan evaluasi rekomendasi.
-- `analysis/audit_jobhop.py` memeriksa irisan pasangan transisi di data latih dan data uji. Untuk ekspor di folder ini, gunakan argumen `--demo PindahKarir.html`.
-
-Aplikasi web memakai model terlatih dan data rekomendasi yang sudah disertakan. Untuk menjalankan ulang notebook atau audit, siapkan dataset sumber dan sesuaikan path data pada notebook atau argumen perintah.
 
 ## Persiapan Vercel
 
